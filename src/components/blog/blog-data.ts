@@ -123,4 +123,12 @@ export const BLOG_PROJECTS: BlogProject[] = [
     href: "/blog/local-vs-national-roofing-companies",
     date: "4th November 2026",
   },
+  {
+    title: "Why Choose a Local Roofing Contractor in New Jersey Instead of a National Roofing Chain?",
+    shortDesc:
+      "Discover how local New Jersey roofing contractors offer local expertise, personalized communication, and accountability, and what to consider when choosing a roofer.",
+    image: "/blog/local-roofing-contractor-vs-national-chain-nj.webp",
+    href: "/blog/local-roofing-contractor-vs-national-chain-nj",
+    date: "30th November 2026",
+  },
 ];

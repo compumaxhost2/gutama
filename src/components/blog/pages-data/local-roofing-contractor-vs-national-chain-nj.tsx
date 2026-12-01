@@ -148,14 +148,7 @@ export const localRoofingContractorVsNationalChainNj = {
                     </ul>
                     <p>
                         New Jersey homeowners can also use the{" "}
-                        <a
-                            href="https://www.njconsumeraffairs.gov/ocp/Pages/hic.aspx"
-                            className="text-secondary"
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            New Jersey Division of Consumer Affairs
-                        </a>{" "}
+                        New Jersey Division of Consumer Affairs{" "}
                         to learn about contractor registration and verification.
                     </p>
                     <p>

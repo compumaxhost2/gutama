@@ -131,4 +131,12 @@ export const BLOG_PROJECTS: BlogProject[] = [
     href: "/blog/local-roofing-contractor-vs-national-chain-nj",
     date: "30th November 2026",
   },
+  {
+    title: "Roof Repair vs. Roof Replacement: Which Is Better for New Jersey Homeowners?",
+    shortDesc:
+      "Compare roof repair vs roof replacement in NJ. Learn the warning signs, costs, and best roofing solutions for your Essex County home.",
+    image: "/blog/roof-repair-vs-roof-replacement-nj.webp",
+    href: "/blog/roof-repair-vs-roof-replacement-nj",
+    date: "10th December 2026",
+  },
 ];

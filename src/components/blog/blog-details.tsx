@@ -25,6 +25,7 @@ type BlogDetailsProps = {
     title: string;
     description: SectionType[];
     image: string;
+    imageAlt?: string;
     sections: SectionType[];
 };
 
@@ -32,6 +33,7 @@ export function BlogDetails({
     title,
     description,
     image,
+    imageAlt,
     sections,
 }: BlogDetailsProps) {
     const intro = description[0];
@@ -69,7 +71,7 @@ export function BlogDetails({
                                 <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-20 bg-linear-to-b from-black/40 to-transparent" />
                                 <Image
                                     src={image}
-                                    alt={title}
+                                    alt={imageAlt ?? title}
                                     width={1200}
                                     height={800}
                                     className="h-64 w-full sm:h-72 lg:h-140"

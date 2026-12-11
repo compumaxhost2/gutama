@@ -51,11 +51,11 @@ export function WhyChooseSection() {
               Why Choose Us
             </p>
             <h2 className="mt-3 font-serif text-3xl font-bold leading-tight text-white md:text-4xl lg:text-5xl">
-              Trusted Roofing Contractor in {siteConfig.business.regionLabel}
+              Why {siteConfig.business.regionLabel} Homeowners Choose Gutama
             </h2>
             <div className="gold-divider mt-5 mx-auto" />
             <p className="mt-4 max-w-2xl text-stone-300 md:text-lg mx-auto">
-              Providing reliable roof repair, replacement, and exterior services across {siteConfig.business.regionLabel}.
+              Licensed workmanship, honest written estimates, bilingual support, and a 5-year installation warranty on every project.
             </p>
           </div>
         </Reveal>

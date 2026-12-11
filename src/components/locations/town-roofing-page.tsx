@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Calendar, CheckCircle2, MapPin, Phone } from "lucide-react";
 
 import { TownFaqSection } from "@/components/locations/town-faq-section";
+import { TownRichText } from "@/components/locations/town-rich-text";
 import { TownServiceAreasSection } from "@/components/services/town-service-areas-section";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -18,6 +19,56 @@ type SurfaceTone = "dark" | "white" | "sand";
 
 const SECTION_TONE_ORDER: readonly SurfaceTone[] = ["dark", "white", "sand", "white"];
 
+const SUBSECTION_LINKS: Readonly<Record<string, { label: string; href: string }[]>> = {
+  "Roof Repair and Leak Detection": [{ label: "Explore Roof Repair", href: "/services/roofing" }],
+  "Roof Removal and Replacement": [
+    { label: "Explore Roof Removal", href: "/services/roof-removal" },
+    { label: "Explore Roof Replacement", href: "/services/re-roofing" },
+  ],
+  "Roof Repair and Roof Replacement": [
+    { label: "Explore Roofing", href: "/services/roofing" },
+    { label: "Explore Replacement", href: "/services/re-roofing" },
+  ],
+  "Flat Roofing and Slate Roofing": [
+    { label: "Explore Flat Roofing", href: "/services/flat-roof" },
+    { label: "Explore Slate Roofing", href: "/services/slate-roof" },
+  ],
+  "Emergency Roofing": [{ label: "Explore Emergency Repair", href: "/services/emergency-repair" }],
+  "Emergency Roof Repair": [{ label: "Explore Emergency Repair", href: "/services/emergency-repair" }],
+  "Chimney, Siding, and Exterior Services": [
+    { label: "Explore Chimney Repair", href: "/services/chimney" },
+    { label: "Explore Siding", href: "/services/siding" },
+    { label: "Explore Carpentry & Gutters", href: "/services/gutters" },
+  ],
+  "Dormers and Home Additions": [
+    { label: "Explore Dormers", href: "/services/dormers" },
+    { label: "Explore Home Additions", href: "/services/additions" },
+  ],
+};
+
+const NEWARK_DEDICATED_GUIDES = [
+  {
+    name: "Re-Roofing in Newark, NJ",
+    href: "/re-roofing-newark-nj",
+    description: "Explore roof replacement options, permits, and cost guides for Newark homes.",
+  },
+  {
+    name: "Flat Roofing in Newark, NJ",
+    href: "/flat-roofing-newark-nj",
+    description: "Dedicated EPDM & TPO flat roof installation and repair details for Newark properties.",
+  },
+  {
+    name: "Roof Removal & Tear-Off in Newark, NJ",
+    href: "/roof-removal-newark-nj",
+    description: "Complete tear-off, decking evaluation, and debris disposal standards in Newark.",
+  },
+  {
+    name: "Emergency Roof Repair in Newark, NJ",
+    href: "/emergency-roof-repair-newark-nj",
+    description: "Urgent storm leak response, roof tarping, and insurance repair guidance in Newark.",
+  },
+] as const;
+
 function getSurfaceClasses(tone: SurfaceTone) {
   if (tone === "dark") {
     return {
@@ -25,6 +76,8 @@ function getSurfaceClasses(tone: SurfaceTone) {
       eyebrow: "text-secondary",
       heading: "text-white",
       prose: "text-stone-300",
+      proseLink:
+        "font-medium text-secondary underline decoration-secondary/45 underline-offset-2 transition-colors hover:text-white hover:decoration-white",
       card: "border-white/12 bg-[#0c0c0e] text-white",
       cardHover: "hover:border-secondary/50 hover:bg-[#131317]",
       cardTitle: "text-white group-hover:text-secondary",
@@ -39,6 +92,8 @@ function getSurfaceClasses(tone: SurfaceTone) {
       eyebrow: "text-primary",
       heading: "text-stone-900",
       prose: "text-stone-800",
+      proseLink:
+        "font-medium text-primary underline decoration-primary/40 underline-offset-2 transition-colors hover:decoration-primary",
       card: "border-stone-300/90 bg-white/95 text-stone-900",
       cardHover: "hover:border-primary/50 hover:bg-white",
       cardTitle: "text-stone-900 group-hover:text-primary",
@@ -52,6 +107,8 @@ function getSurfaceClasses(tone: SurfaceTone) {
     eyebrow: "text-primary",
     heading: "text-stone-900",
     prose: "text-stone-700",
+    proseLink:
+      "font-medium text-primary underline decoration-primary/40 underline-offset-2 transition-colors hover:decoration-primary",
     card: "border-stone-200 bg-stone-50 text-stone-900",
     cardHover: "hover:border-primary/50 hover:bg-white",
     cardTitle: "text-stone-900 group-hover:text-primary",
@@ -65,10 +122,16 @@ function TownContentSection({
   block,
   tone,
   townName,
+  townSlug,
+  usedUrls,
+  showNewarkGuides = false,
 }: {
   block: TownSectionBlock;
   tone: SurfaceTone;
   townName: string;
+  townSlug: string;
+  usedUrls: Set<string>;
+  showNewarkGuides?: boolean;
 }) {
   const styles = getSurfaceClasses(tone);
 
@@ -93,7 +156,12 @@ function TownContentSection({
           <div className="mx-auto mt-8 max-w-3xl space-y-4 text-base leading-relaxed">
             {block.introParagraphs.map((para) => (
               <p key={para} className={styles.prose}>
-                {para}
+                <TownRichText
+                  text={para}
+                  townSlug={townSlug}
+                  usedUrls={usedUrls}
+                  linkClassName={styles.proseLink}
+                />
               </p>
             ))}
           </div>
@@ -130,20 +198,74 @@ function TownContentSection({
           </div>
         ) : null}
 
+        {showNewarkGuides ? (
+          <div className="mt-12 border-t border-white/15 pt-10">
+            <h3 className="text-center font-serif text-2xl font-bold text-white">
+              Dedicated Newark Roofing Service Guides
+            </h3>
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {NEWARK_DEDICATED_GUIDES.map((guide) => (
+                <Link
+                  key={guide.href}
+                  href={guide.href}
+                  className="group flex flex-col justify-between rounded-xl border border-secondary/35 bg-[#121216] p-5 transition-all duration-200 hover:border-secondary hover:bg-[#18181d]"
+                >
+                  <div>
+                    <h4 className="font-serif text-lg font-bold text-secondary transition-colors group-hover:text-white">
+                      {guide.name}
+                    </h4>
+                    <p className="mt-2 text-xs leading-relaxed text-stone-300">
+                      {guide.description}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-secondary">
+                    View Newark Guide
+                    <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
         {block.subsections && block.subsections.length > 0 ? (
           <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-2">
-            {block.subsections.map((sub) => (
-              <div
-                key={sub.title}
-                className={`rounded-2xl border p-7 shadow-sm ${styles.card}`}
-              >
-                <div className="mb-4 h-px w-10 bg-secondary" />
-                <h3 className="font-serif text-2xl font-bold">{sub.title}</h3>
-                <p className={`mt-3 text-sm leading-relaxed ${styles.cardBody}`}>
-                  {sub.description}
-                </p>
-              </div>
-            ))}
+            {block.subsections.map((sub) => {
+              const subLinks = SUBSECTION_LINKS[sub.title] ?? [];
+              return (
+                <div
+                  key={sub.title}
+                  className={`flex flex-col justify-between rounded-2xl border p-7 shadow-sm ${styles.card}`}
+                >
+                  <div>
+                    <div className="mb-4 h-px w-10 bg-secondary" />
+                    <h3 className="font-serif text-2xl font-bold">{sub.title}</h3>
+                    <p className={`mt-3 text-sm leading-relaxed ${styles.cardBody}`}>
+                      <TownRichText
+                        text={sub.description}
+                        townSlug={townSlug}
+                        usedUrls={usedUrls}
+                        linkClassName={styles.proseLink}
+                      />
+                    </p>
+                  </div>
+                  {subLinks.length > 0 ? (
+                    <div className="mt-5 flex flex-wrap gap-3 pt-4 border-t border-current/10">
+                      {subLinks.map((lnk) => (
+                        <Link
+                          key={lnk.href}
+                          href={lnk.href}
+                          className={`inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] ${styles.eyebrow} hover:underline`}
+                        >
+                          {lnk.label}
+                          <ArrowRight className="h-3 w-3" />
+                        </Link>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
           </div>
         ) : null}
 
@@ -155,7 +277,14 @@ function TownContentSection({
                 className={`flex items-start gap-3 rounded-xl border px-4 py-3.5 text-sm leading-relaxed ${styles.bulletBox}`}
               >
                 <CheckCircle2 className={`mt-0.5 h-4 w-4 shrink-0 ${styles.icon}`} />
-                <span>{bullet}</span>
+                <span>
+                  <TownRichText
+                    text={bullet}
+                    townSlug={townSlug}
+                    usedUrls={usedUrls}
+                    linkClassName={styles.proseLink}
+                  />
+                </span>
               </li>
             ))}
           </ul>
@@ -165,7 +294,12 @@ function TownContentSection({
           <div className="mx-auto mt-8 max-w-3xl space-y-4 text-base leading-relaxed">
             {block.closingParagraphs.map((para) => (
               <p key={para} className={styles.prose}>
-                {para}
+                <TownRichText
+                  text={para}
+                  townSlug={townSlug}
+                  usedUrls={usedUrls}
+                  linkClassName={styles.proseLink}
+                />
               </p>
             ))}
           </div>
@@ -178,6 +312,7 @@ function TownContentSection({
 export function TownRoofingPage({ data }: TownRoofingPageProps) {
   const schemaJson = JSON.stringify(buildTownSchema(data)).replace(/</g, "\\u003c");
   const whyStyles = getSurfaceClasses("dark");
+  const usedUrls = new Set<string>();
 
   return (
     <div className="bg-stone-100 text-stone-900 selection:bg-secondary/30">
@@ -325,7 +460,11 @@ export function TownRoofingPage({ data }: TownRoofingPageProps) {
                     key={para}
                     className="text-base leading-relaxed text-stone-700"
                   >
-                    {para}
+                    <TownRichText
+                      text={para}
+                      townSlug={data.slug}
+                      usedUrls={usedUrls}
+                    />
                   </p>
                 ))}
               </div>
@@ -392,6 +531,9 @@ export function TownRoofingPage({ data }: TownRoofingPageProps) {
           block={block}
           tone={SECTION_TONE_ORDER[index % SECTION_TONE_ORDER.length]}
           townName={data.townName}
+          townSlug={data.slug}
+          usedUrls={usedUrls}
+          showNewarkGuides={data.slug === "newark" && index === 0}
         />
       ))}
 
@@ -416,7 +558,12 @@ export function TownRoofingPage({ data }: TownRoofingPageProps) {
             <div className="mx-auto mt-8 max-w-3xl space-y-4 text-center text-base leading-relaxed">
               {data.whyChooseParagraphs.map((para) => (
                 <p key={para} className={whyStyles.prose}>
-                  {para}
+                  <TownRichText
+                    text={para}
+                    townSlug={data.slug}
+                    usedUrls={usedUrls}
+                    linkClassName={whyStyles.proseLink}
+                  />
                 </p>
               ))}
             </div>
@@ -432,7 +579,14 @@ export function TownRoofingPage({ data }: TownRoofingPageProps) {
                   <CheckCircle2
                     className={`mt-0.5 h-4 w-4 shrink-0 ${whyStyles.icon}`}
                   />
-                  <span>{item}</span>
+                  <span>
+                    <TownRichText
+                      text={item}
+                      townSlug={data.slug}
+                      usedUrls={usedUrls}
+                      linkClassName={whyStyles.proseLink}
+                    />
+                  </span>
                 </li>
               ))}
             </ul>

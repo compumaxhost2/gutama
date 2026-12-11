@@ -24,12 +24,6 @@ export function PerksStrip() {
       className="border-y border-red-700/50 bg-primary py-5 text-white shadow-inner"
     >
       <Container>
-        {/* ✅ HIDDEN SEO BOOST (does NOT affect UI) */}
-        <h2 className="sr-only">
-          Trusted Roofing Contractor in Essex County NJ – Free Estimates,
-          Warranty & Bilingual Service
-        </h2>
-
         <ul className="flex flex-col items-center justify-center gap-5 sm:flex-row sm:gap-0 sm:divide-x sm:divide-white/20">
           {PERKS.map(({ icon: Icon, label }) => (
             <li

@@ -40,12 +40,6 @@ export function CtaSection() {
           </p>
         </Reveal>
 
-        {/* ✅ Hidden SEO boost */}
-        <h2 className="sr-only">
-          Roofing Contractor Essex County NJ – Free Estimate for Roof Repair,
-          Roof Replacement, and Exterior Services
-        </h2>
-
         <Reveal delay={0.12}>
           {/* 💰 Financing Box */}
           <div className="mx-auto mt-8 w-fit max-w-2xl rounded-2xl border-2 border-primary/50 bg-white/95 px-8 py-5 shadow-lg backdrop-blur-md">

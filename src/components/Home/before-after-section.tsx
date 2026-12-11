@@ -47,12 +47,6 @@ export function BeforeAfterSection() {
           </div>
         </Reveal>
 
-        {/* ✅ Hidden SEO boost */}
-        <h2 className="sr-only">
-          Before and After Roof Replacement, Siding Installation, and Flat Roof
-          Projects in {siteConfig.business.regionLabel}
-        </h2>
-
         <StaggerGroup
           className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3"
           delay={0.1}

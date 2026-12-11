@@ -88,12 +88,6 @@ export function AboutSection() {
                   </p>
                 </div>
               </div>
-
-              {/* ✅ HIDDEN SEO BOOST */}
-              <h2 className="sr-only">
-                Roof Repair, Roof Replacement, and Exterior Services in{" "}
-                {siteConfig.business.regionLabel}
-              </h2>
             </div>
           </Reveal>
         </div>

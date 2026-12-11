@@ -57,12 +57,6 @@ export function ServiceAreasSection() {
           </div>
         </Reveal>
 
-        {/* ✅ Hidden SEO boost */}
-        <h2 className="sr-only">
-          Roofing Contractor in Newark, East Orange, Irvington, Bloomfield,
-          Livingston, West Orange and all Essex County NJ areas
-        </h2>
-
         <StaggerGroup
           className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
           delay={0.08}

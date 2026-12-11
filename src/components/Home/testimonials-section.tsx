@@ -73,12 +73,6 @@ export function TestimonialsSection() {
           </div>
         </Reveal>
 
-        {/* ✅ Hidden SEO boost */}
-        <h2 className="sr-only">
-          Roofing Contractor Reviews Essex County NJ – Roof Repair, Roof
-          Replacement Testimonials
-        </h2>
-
         <StaggerGroup
           className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-3"
           delay={0.1}

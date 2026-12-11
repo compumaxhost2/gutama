@@ -1,9 +1,11 @@
 export function ResidentialReRoofingSection() {
   const properties = [
     "Single-family homes",
-    "Townhomes",
+    "Townhomes & duplexes",
     "Multi-family properties",
     "Custom homes",
+    "Commercial buildings & offices",
+    "Retail & flat-roof properties",
   ];
 
   return (
@@ -12,11 +14,11 @@ export function ResidentialReRoofingSection() {
         <div className="max-w-5xl">
           <p className="mb-5 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] uppercase text-secondary">
             <span className="h-px w-6 bg-secondary" />
-            Residential Roofing
+            Property Types
           </p>
 
           <h2 className="mb-6 font-serif text-[clamp(36px,4vw,56px)] leading-snug font-bold text-white">
-            Residential
+            Residential &amp; Commercial
             <br />
             <em className="text-secondary italic">Re-Roofing Services</em>
           </h2>
@@ -24,8 +26,8 @@ export function ResidentialReRoofingSection() {
           <div className="mb-8 h-px w-24 bg-linear-to-r from-secondary to-secondary/30" />
 
           <p className="text-base leading-loose text-stone-300">
-            Our residential re-roofing services help homeowners protect their
-            investment and maintain the beauty of their property.
+            Our re-roofing services help homeowners and commercial property
+            owners protect their investment and maintain long-term curb appeal.
           </p>
         </div>
 

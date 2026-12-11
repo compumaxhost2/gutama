@@ -1,7 +1,6 @@
 
 import { AboutHero } from "@/components/about/about-hero";
 import { AboutStory } from "@/components/about/about-story";
-import { AboutStats } from "@/components/about/about-stats";
 import { AboutValues } from "@/components/about/about-values";
 import { AboutCertifications } from "@/components/about/about-certifications";
 import { AboutCta } from "@/components/about/about-cta";
@@ -14,7 +13,6 @@ export default function AboutPage() {
     <>
       <AboutHero />
       <AboutStory />
-      <AboutStats />
       <AboutValues />
       <AboutCertifications />
       <ServiceAreasSection />

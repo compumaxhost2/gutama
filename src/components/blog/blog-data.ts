@@ -36,15 +36,6 @@ export const BLOG_PROJECTS: BlogProject[] = [
   },
   {
     title:
-      "Why Hiring a Local Roofing Contractor Is Better Than a National Company",
-    shortDesc:
-      "Local roofing contractors offer faster response times, personalized service, better local code knowledge, and stronger accountability compared to national companies",
-    image: "/blog/localvsnational.webp",
-    href: "/blog/local-roofing-contractor-vs-national-company",
-    date: "2nd July 2026",
-  },
-  {
-    title:
       "Roofing Contractor Essex County NJ: 15 Warning Signs You Need Roof Repair Before It's Too Late",
 
     shortDesc:
@@ -113,15 +104,6 @@ export const BLOG_PROJECTS: BlogProject[] = [
     image: "/blog/roof-leak-repair-new-jersey.webp",
     href: "/blog/common-causes-roof-leaks-new-jersey-homes",
     date: "27th October 2026",
-  },
-  {
-    title:
-      "What Distinguishes Hometown Roofing Companies from Larger National Contractors for Roof Replacement?",
-    shortDesc:
-      "Compare local roofing companies vs. national contractors for roof replacement in Essex County, NJ. Discover the benefits of local roofing expertise.",
-    image: "/blog/local-vs-national-roofing-companies.webp",
-    href: "/blog/local-vs-national-roofing-companies",
-    date: "4th November 2026",
   },
   {
     title: "Why Choose a Local Roofing Contractor in New Jersey Instead of a National Roofing Chain?",

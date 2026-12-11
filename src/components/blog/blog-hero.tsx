@@ -10,7 +10,7 @@ export function BlogHero() {
         </h1>
         <div className="gold-divider mb-4" />
         <p className="mx-auto max-w-xl text-lg text-stone-300">
-          Browse our portfolio of completed projects across Essex County.
+          Practical roofing, siding, and exterior maintenance guides for New Jersey homeowners.
         </p>
       </Container>
     </section>

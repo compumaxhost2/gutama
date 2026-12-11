@@ -23,6 +23,16 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      {
+        source: "/blog/local-roofing-contractor-vs-national-company",
+        destination: "/blog/local-roofing-contractor-vs-national-chain-nj",
+        permanent: true,
+      },
+      {
+        source: "/blog/local-vs-national-roofing-companies",
+        destination: "/blog/local-roofing-contractor-vs-national-chain-nj",
+        permanent: true,
+      },
     ];
   },
 };

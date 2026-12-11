@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
-import { ArrowRight, CalendarDays, Check, Loader2, Mail, MessageSquare, Phone, PhoneCall, ShieldCheck, User, Wrench } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ArrowRight, CalendarDays, Check, Loader2, Mail, MessageSquare, Phone, PhoneCall, User, Wrench } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -16,10 +16,6 @@ const INPUT_CLASS =
 const LABEL_CLASS =
   "text-xs font-medium text-stone-300 flex items-center gap-1.5";
 
-function generateCaptchaCode() {
-  return `${Math.floor(1000 + Math.random() * 9000)}`;
-}
-
 export function BookAppointmentForm() {
   const [service, setService] = useState<Service | null>(null);
   const [whatsAppUrl, setWhatsAppUrl] = useState<string>("");
@@ -27,8 +23,6 @@ export function BookAppointmentForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const [captchaCode, setCaptchaCode] = useState(() => generateCaptchaCode());
-  const [captchaInput, setCaptchaInput] = useState("");
 
   const todayValue = useMemo(() => {
     const now = new Date();
@@ -37,15 +31,6 @@ export function BookAppointmentForm() {
     const day = `${now.getDate()}`.padStart(2, "0");
 
     return `${year}-${month}-${day}`;
-  }, []);
-
-  const handleServiceSelect = useCallback((selectedService: Service) => {
-    setService((prev) => (prev === selectedService ? prev : selectedService));
-    setFieldErrors((prev) => {
-      const next = { ...prev };
-      delete next.service;
-      return next;
-    });
   }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -71,8 +56,7 @@ export function BookAppointmentForm() {
         em: (formData.get("em") as string).trim(),
         ph: (formData.get("ph") as string).trim(),
         msg: (formData.get("msg") as string).trim(),
-        captchaCode,
-        captchaInput: (formData.get("captchaInput") as string).trim(),
+        website: ((formData.get("website") as string) || "").trim(),
       };
 
       const validation = appointmentSchema.safeParse(payload);
@@ -87,11 +71,6 @@ export function BookAppointmentForm() {
         });
 
         setFieldErrors(errors);
-        return;
-      }
-
-      if (payload.captchaInput !== payload.captchaCode) {
-        setFieldErrors({ captchaInput: "Captcha code does not match." });
         return;
       }
 
@@ -139,8 +118,6 @@ export function BookAppointmentForm() {
     setLoading(false);
     setError(null);
     setFieldErrors({});
-    setCaptchaCode(generateCaptchaCode());
-    setCaptchaInput("");
     setSubmitted(false);
   };
 
@@ -316,59 +293,15 @@ export function BookAppointmentForm() {
               />
             </div>
 
-            {/* Captcha */}
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-secondary" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-stone-300">
-                    Security verification
-                  </span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-base font-bold tracking-[0.25em] text-secondary bg-white/5 border border-white/10 px-3 py-1 rounded-lg">
-                    {captchaCode}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCaptchaCode(generateCaptchaCode());
-                      setCaptchaInput("");
-                      setFieldErrors((currentErrors) => {
-                        const next = { ...currentErrors };
-                        delete next.captchaInput;
-                        return next;
-                      });
-                    }}
-                    disabled={loading}
-                    className="rounded-lg border border-white/15 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wider text-stone-300 transition-colors hover:border-secondary hover:text-secondary cursor-pointer disabled:opacity-50"
-                  >
-                    Refresh
-                  </button>
-                </div>
-              </div>
-
-              <div className="mt-3 flex flex-col gap-1">
-                <input
-                  id="captchaInput"
-                  name="captchaInput"
-                  value={captchaInput}
-                  onChange={(event) => setCaptchaInput(event.target.value)}
-                  inputMode="numeric"
-                  autoComplete="off"
-                  maxLength={4}
-                  placeholder="Enter the 4-digit code above *"
-                  required
-                  disabled={loading}
-                  className={cn(INPUT_CLASS, "tracking-widest", {
-                    "border-red-500/70 focus:border-red-500": fieldErrors.captchaInput,
-                  })}
-                />
-                {fieldErrors.captchaInput && (
-                  <p className="text-[0.7rem] text-red-400">{fieldErrors.captchaInput}</p>
-                )}
-              </div>
-            </div>
+            {/* Invisible Anti-Spam Honeypot */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
 
             {/* Quick WhatsApp option */}
             <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-500/25 bg-emerald-500/5 px-4 py-3 text-xs">

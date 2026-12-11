@@ -81,15 +81,14 @@ export async function POST(request: NextRequest) {
     const data = validationResult.data;
     const isAppointmentRequest = data.formType === "appointment";
 
-    if (data.captchaInput !== data.captchaCode) {
+    // Invisible honeypot check to silently filter automated spam bots
+    if (data.website && data.website.trim().length > 0) {
       return NextResponse.json(
         {
-          error: "Please check your form and try again.",
-          fieldErrors: {
-            captchaInput: "Captcha code does not match.",
-          },
+          ok: true,
+          message: "Message received.",
         },
-        { status: 400 }
+        { status: 200 }
       );
     }
 

@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { Mail, MapPin, Phone, ShieldCheck, Clock, Award, Star } from "lucide-react";
+import { Mail, MapPin, Phone, ShieldCheck, Clock, Award } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
@@ -135,45 +134,6 @@ export function ContactInfoPanel() {
               </p>
             </div>
           </a>
-        </div>
-
-        {/* Google Review QR Card */}
-        <div className="mt-8 rounded-2xl border border-white/12 bg-black/40 p-5 text-center shadow-lg backdrop-blur-sm">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-secondary">
-            Review Us on Google
-          </p>
-          <p className="mt-1 text-xs text-stone-300">
-            Recent customer? Click or scan with your phone camera:
-          </p>
-
-          <a
-            href="https://g.page/r/CZcJLgWQY05CEAE/review?utm_source=gbp&utm_medium=reviews&utm_campaign=qr"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group my-3.5 inline-block rounded-2xl bg-white p-3 shadow-md transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-amber-500/20"
-            title="Click or scan to leave a Google Review"
-          >
-            <Image
-              src="/review-barcode.png"
-              alt="Google Review QR Code - Gutama Home Improvement"
-              width={180}
-              height={180}
-              className="h-40 w-40 object-contain sm:h-44 sm:w-44"
-              priority
-            />
-          </a>
-
-          <div>
-            <a
-              href="https://g.page/r/CZcJLgWQY05CEAE/review?utm_source=gbp&utm_medium=reviews&utm_campaign=qr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-2 text-xs font-bold text-amber-300 transition-colors hover:bg-amber-400/20 hover:text-white"
-            >
-              <Star className="h-3.5 w-3.5 fill-amber-300 text-amber-300" />
-              Leave a 5-Star Review on Google &rarr;
-            </a>
-          </div>
         </div>
       </div>
 

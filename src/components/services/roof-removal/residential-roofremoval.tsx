@@ -5,6 +5,8 @@ export function ResidentialRoofRemovalSection() {
     "Architectural shingle roofs",
     "Composite roofing systems",
     "Aging residential roofing materials",
+    "Commercial flat & low-slope roofs",
+    "Multi-family & office roofing systems",
   ];
 
   return (
@@ -13,11 +15,11 @@ export function ResidentialRoofRemovalSection() {
         <div className="max-w-5xl">
           <p className="mb-5 inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.18em] uppercase text-secondary">
             <span className="h-px w-6 bg-secondary" />
-            Residential Services
+            Property Types
           </p>
 
           <h2 className="mb-6 font-serif text-[clamp(36px,4vw,56px)] leading-snug font-bold text-white">
-            Residential
+            Residential &amp; Commercial
             <br />
             <em className="text-secondary italic">Roof Removal Services</em>
           </h2>
@@ -25,8 +27,9 @@ export function ResidentialRoofRemovalSection() {
           <div className="mb-8 h-px w-24 bg-linear-to-r from-secondary to-secondary/30" />
 
           <p className="text-base leading-loose text-white">
-            Our residential roof removal services are designed for homeowners
-            who need a safe and reliable solution before roof replacement.
+            Our roof removal services are designed for homeowners and commercial
+            property owners who need a safe, clean tear-off before roof
+            replacement.
           </p>
         </div>
 

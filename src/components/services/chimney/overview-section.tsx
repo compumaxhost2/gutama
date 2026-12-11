@@ -59,7 +59,7 @@ export function ChimneyOverviewSection() {
 
             <div className="absolute -left-7 bottom-7 border border-primary/40 bg-white shadow-md rounded-2xl/85 px-5 py-4 backdrop-blur-sm">
               <p className="mb-1 font-serif text-3xl leading-none text-primary">
-                20+
+                26+
               </p>
 
               <p className="text-[11px] tracking-[0.12em] uppercase font-medium text-black">

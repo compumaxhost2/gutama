@@ -1,5 +1,6 @@
 
 import { ServicesSection } from "@/components/Home/services-section";
+import { TownServiceAreasSection } from "@/components/services/town-service-areas-section";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/motion/reveal";
 
@@ -30,6 +31,7 @@ export default function ServicesPage() {
         descriptionClampClassName="line-clamp-3"
         cardClassName="h-full"
       />
+      <TownServiceAreasSection variant="dark" />
     </>
   );
 }

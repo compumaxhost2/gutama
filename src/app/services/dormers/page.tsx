@@ -1,9 +1,10 @@
-﻿import { DormersCtaSection } from "@/components/services/dormers/cta-section";
+import { DormersCtaSection } from "@/components/services/dormers/cta-section";
 import { DormersFaqSection } from "@/components/services/dormers/faq-section";
 import { DormersHeroSection } from "@/components/services/dormers/hero-section";
 import { DormersOverviewSection } from "@/components/services/dormers/overview-section";
 import { DormersProcessSection } from "@/components/services/dormers/process-section";
 import { RelatedServicesSection } from "@/components/services/related-services-section";
+import { TownServiceAreasSection } from "@/components/services/town-service-areas-section";
 import { DormersTypesSection } from "@/components/services/dormers/types-section";
 import { DormersSignsSection } from "@/components/services/dormers/signs-section";
 import { DormersPropertyTypesSection } from "@/components/services/dormers/residential-section";
@@ -21,6 +22,7 @@ export default function Page() {
       <DormersComparisonSection />
       <DormersFaqSection />
       <RelatedServicesSection currentServiceSlug="dormers" />
+      <TownServiceAreasSection serviceName="Dormer Construction" variant="sand" />
       <DormersCtaSection />
     </div>
   );

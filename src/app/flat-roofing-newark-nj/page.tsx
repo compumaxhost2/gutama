@@ -1,4 +1,4 @@
-﻿import { FlatRoofHeroSection } from "@/components/services/flat-roof/hero-section";
+import { FlatRoofHeroSection } from "@/components/services/flat-roof/hero-section";
 import { FlatRoofOverviewSection } from "@/components/services/flat-roofing-newark-nj/overview-section";
 import { FlatRoofSystemsSection } from "@/components/services/flat-roofing-newark-nj/types-section";
 import { FlatRoofRepairSection } from "@/components/services/flat-roofing-newark-nj/repair-section";
@@ -9,6 +9,7 @@ import { FlatRoofCommercialEmergencySection } from "@/components/services/flat-r
 import { FlatRoofFaqSection } from "@/components/services/flat-roofing-newark-nj/faq-section";
 import { FlatRoofCtaSection } from "@/components/services/flat-roofing-newark-nj/cta-section";
 import { LocationNavigationSection } from "@/components/services/flat-roof/locations-section";
+import { TownServiceAreasSection } from "@/components/services/town-service-areas-section";
 
 export default function Page() {
   return (
@@ -23,6 +24,7 @@ export default function Page() {
       <FlatRoofCostSection />
       <FlatRoofCommercialEmergencySection />
       <FlatRoofFaqSection />
+      <TownServiceAreasSection serviceName="Flat Roofing" currentTownSlug="newark" variant="dark" />
       <FlatRoofCtaSection />
     </div>
   );

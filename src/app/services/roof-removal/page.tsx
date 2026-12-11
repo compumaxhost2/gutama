@@ -1,9 +1,10 @@
-﻿import { RoofRemovalCtaSection } from "@/components/services/roof-removal/cta-section";
+import { RoofRemovalCtaSection } from "@/components/services/roof-removal/cta-section";
 import { RoofRemovalFaqSection } from "@/components/services/roof-removal/faq-section";
 import { RoofRemovalHeroSection } from "@/components/services/roof-removal/hero-section";
 import { RoofRemovalOverviewSection } from "@/components/services/roof-removal/overview-section";
 import { RoofRemovalProcessSection } from "@/components/services/roof-removal/process-section";
 import { RelatedServicesSection } from "@/components/services/related-services-section";
+import { TownServiceAreasSection } from "@/components/services/town-service-areas-section";
 import { RoofRemovalSignsSection } from "@/components/services/roof-removal/signs-section";
 import { RoofRemovalVsOverlaySection } from "@/components/services/roof-removal/comparision";
 import { ResidentialRoofRemovalSection } from "@/components/services/roof-removal/residential-roofremoval";
@@ -21,6 +22,7 @@ export default function Page() {
       <ResidentialRoofRemovalSection />
       <RoofRemovalFaqSection />
       <RelatedServicesSection currentServiceSlug="roof-removal" />
+      <TownServiceAreasSection serviceName="Roof Removal & Tear-Off" variant="sand" />
       <RoofRemovalCtaSection />
     </div>
   );

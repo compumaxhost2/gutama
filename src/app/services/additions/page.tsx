@@ -1,9 +1,10 @@
-﻿import { AdditionsCtaSection } from "@/components/services/additions/cta-section";
+import { AdditionsCtaSection } from "@/components/services/additions/cta-section";
 import { AdditionsFaqSection } from "@/components/services/additions/faq-section";
 import { AdditionsHeroSection } from "@/components/services/additions/hero-section";
 import { AdditionsOverviewSection } from "@/components/services/additions/overview-section";
 import { AdditionsProcessSection } from "@/components/services/additions/process-section";
 import { RelatedServicesSection } from "@/components/services/related-services-section";
+import { TownServiceAreasSection } from "@/components/services/town-service-areas-section";
 import { AdditionsServicesSection } from "@/components/services/additions/services-section";
 import { AdditionsSignsSection } from "@/components/services/additions/signs-section";
 import { AdditionsPropertyTypesSection } from "@/components/services/additions/residential-services-section";
@@ -20,6 +21,7 @@ export default function Page() {
       <AdditionsPropertyTypesSection />
       <AdditionsDecisionGuideSection />
       <AdditionsFaqSection />
+      <TownServiceAreasSection serviceName="Home Additions" variant="sand" />
       <RelatedServicesSection currentServiceSlug="additions" />
       <AdditionsCtaSection />
     </div>

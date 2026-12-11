@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { SectionHeading } from "@/components/Home/section-heading";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
 import { siteConfig } from "@/config/site";
 import { BrandLink } from "@/components/ui/brand-link";
+import { TOWN_LINKS_BY_NAME } from "@/data/town-pages";
 
 const SERVICE_AREA_LABEL = `Roofing Services in ${siteConfig.business.regionLabel}`;
 
@@ -61,21 +61,36 @@ export function ServiceAreasSection() {
           className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
           delay={0.08}
         >
-          {MUNICIPALITIES.map((town) => (
-            <StaggerItem key={town.name}>
-              <div className="rounded-xl border border-[#cdbba8] bg-white px-4 py-3 text-center text-sm font-medium text-stone-900 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-secondary hover:shadow-md">
-                {/* ✅ SEO-ENHANCED CITY NAME */}
+          {MUNICIPALITIES.map((town) => {
+            const href = TOWN_LINKS_BY_NAME[town.name];
+            const cardContent = (
+              <>
                 <p>
                   {town.name}, <span className="text-stone-500">NJ</span>
                 </p>
-
-                {/* ZIP */}
                 <p className="text-xs font-bold tracking-wide text-primary">
                   {town.zip}
                 </p>
-              </div>
-            </StaggerItem>
-          ))}
+              </>
+            );
+
+            return (
+              <StaggerItem key={town.name}>
+                {href ? (
+                  <Link
+                    href={href}
+                    className="block rounded-xl border border-[#cdbba8] bg-white px-4 py-3 text-center text-sm font-medium text-stone-900 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-md"
+                  >
+                    {cardContent}
+                  </Link>
+                ) : (
+                  <div className="rounded-xl border border-[#cdbba8] bg-white px-4 py-3 text-center text-sm font-medium text-stone-900 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-secondary hover:shadow-md">
+                    {cardContent}
+                  </div>
+                )}
+              </StaggerItem>
+            );
+          })}
         </StaggerGroup>
       </Container>
     </Section>

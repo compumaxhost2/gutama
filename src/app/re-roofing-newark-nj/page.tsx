@@ -1,4 +1,4 @@
-﻿import { ReRoofingHeroSection } from "@/components/services/re-roofing/hero-section";
+import { ReRoofingHeroSection } from "@/components/services/re-roofing/hero-section";
 import { ReRoofingOverviewSection } from "@/components/services/re-roofing-newark-nj/overview-section";
 import { ReRoofingProcessSection } from "@/components/services/re-roofing-newark-nj/working-section";
 import { ReRoofingSignsSection } from "@/components/services/re-roofing-newark-nj/signs-section";
@@ -8,6 +8,7 @@ import { ReRoofingMaterialsCodesSection } from "@/components/services/re-roofing
 import { ReRoofingFaqSection } from "@/components/services/re-roofing-newark-nj/faq-section";
 import { ReRoofingCtaSection } from "@/components/services/re-roofing-newark-nj/cta-section";
 import { LocationNavigationSection } from "@/components/services/re-roofing/locations-section";
+import { TownServiceAreasSection } from "@/components/services/town-service-areas-section";
 
 export default function Page() {
   return (
@@ -21,6 +22,7 @@ export default function Page() {
       <ReRoofingCostSection />
       <ReRoofingMaterialsCodesSection />
       <ReRoofingFaqSection />
+      <TownServiceAreasSection serviceName="Roof Replacement" currentTownSlug="newark" variant="sand" />
       <ReRoofingCtaSection />
     </div>
   );

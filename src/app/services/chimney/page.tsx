@@ -1,9 +1,10 @@
-﻿import { ChimneyCtaSection } from "@/components/services/chimney/cta-section";
+import { ChimneyCtaSection } from "@/components/services/chimney/cta-section";
 import { ChimneyFaqSection } from "@/components/services/chimney/faq-section";
 import { ChimneyHeroSection } from "@/components/services/chimney/hero-section";
 import { ChimneyOverviewSection } from "@/components/services/chimney/overview-section";
 import { ChimneyProcessSection } from "@/components/services/chimney/process-section";
 import { RelatedServicesSection } from "@/components/services/related-services-section";
+import { TownServiceAreasSection } from "@/components/services/town-service-areas-section";
 import { ChimneyWarningSignsSection } from "@/components/services/chimney/signsforreplacement-section";
 import { ChimneyServicesSection } from "@/components/services/chimney/services-section";
 import { ChimneyPropertyServicesSection } from "@/components/services/chimney/residentialandcommercial-section";
@@ -19,6 +20,7 @@ export default function Page() {
       <ChimneyPropertyServicesSection />
       <ChimneyFaqSection />
       <RelatedServicesSection currentServiceSlug="chimney" />
+      <TownServiceAreasSection serviceName="Chimney Repair" variant="sand" />
       <ChimneyCtaSection />
     </div>
   );

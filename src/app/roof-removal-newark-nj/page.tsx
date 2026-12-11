@@ -8,6 +8,7 @@ import { RoofRemovalInfoSection } from "@/components/services/roof-removal-newar
 import { RoofRemovalFaqSection } from "@/components/services/roof-removal-newark-nj/faq-section";
 import { RoofRemovalCtaSection } from "@/components/services/roof-removal-newark-nj/cta-section";
 import { LocationNavigationSection } from "@/components/services/roof-removal/locations-section";
+import { TownServiceAreasSection } from "@/components/services/town-service-areas-section";
 
 export default function Page() {
   return (
@@ -24,6 +25,7 @@ export default function Page() {
       <RoofRemovalCostSection />
       <RoofRemovalInfoSection />
       <RoofRemovalFaqSection />
+      <TownServiceAreasSection serviceName="Roof Removal & Tear-Off" currentTownSlug="newark" variant="sand" />
       <RoofRemovalCtaSection />
     </div>
   );

@@ -1,4 +1,4 @@
-﻿import { EmergencyRepairHeroSection } from "@/components/services/emergency-repair/hero-section";
+import { EmergencyRepairHeroSection } from "@/components/services/emergency-repair/hero-section";
 import { EmergencyRepairOverviewSection } from "@/components/services/emergency-roof-repair-newark-nj/overview-section";
 import { EmergencyRepairSignsSection } from "@/components/services/emergency-roof-repair-newark-nj/signs-section";
 import { EmergencyLeakRepairSection } from "@/components/services/emergency-roof-repair-newark-nj/roofleaks-section";
@@ -11,6 +11,7 @@ import { EmergencyRepairInsuranceSection } from "@/components/services/emergency
 import { EmergencyRepairFaqSection } from "@/components/services/emergency-roof-repair-newark-nj/faq-section";
 import { EmergencyRepairCtaSection } from "@/components/services/emergency-roof-repair-newark-nj/cta-section";
 import { LocationNavigationSection } from "@/components/services/emergency-repair/locations-section";
+import { TownServiceAreasSection } from "@/components/services/town-service-areas-section";
 
 export default function Page() {
   return (
@@ -27,6 +28,7 @@ export default function Page() {
       <EmergencyRepairCostSection />
       <EmergencyRepairInsuranceSection />
       <EmergencyRepairFaqSection />
+      <TownServiceAreasSection serviceName="Emergency Roof Repair" currentTownSlug="newark" variant="sand" />
       <EmergencyRepairCtaSection />
     </div>
   );

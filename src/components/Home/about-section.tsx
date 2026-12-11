@@ -63,16 +63,6 @@ export function AboutSection() {
                 home and increase property value.
               </p>
 
-              <p className="text-base leading-relaxed">
-                From <Link href="/services/emergency-repair" className="contents font-medium text-white underline decoration-secondary/60 underline-offset-2 hover:text-secondary">roof repair</Link> and{" "}
-                <Link href="/services/re-roofing" className="contents font-medium text-white underline decoration-secondary/60 underline-offset-2 hover:text-secondary">roof replacement</Link> to{" "}
-                <Link href="/services/siding" className="contents font-medium text-white underline decoration-secondary/60 underline-offset-2 hover:text-secondary">siding installation</Link>,{" "}
-                <Link href="/services/chimney" className="contents font-medium text-white underline decoration-secondary/60 underline-offset-2 hover:text-secondary">chimney repair</Link>, and{" "}
-                <Link href="/services/emergency-repair" className="contents font-medium text-white underline decoration-secondary/60 underline-offset-2 hover:text-secondary">emergency roofing services</Link>, our team
-                delivers reliable solutions tailored to both residential and
-                commercial properties.
-              </p>
-
               {/* ✅ TRUST BLOCK */}
               <div className="flex items-start gap-4.5 rounded-xl border border-secondary/35 bg-white/5 p-5 shadow-xl backdrop-blur-sm">
                 <div className="rounded-lg bg-secondary/15 p-2.5">

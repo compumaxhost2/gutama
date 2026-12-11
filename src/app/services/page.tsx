@@ -24,6 +24,7 @@ export default function ServicesPage() {
       </section>
       <ServicesSection
         id="services-grid"
+        variant="all"
         showHeading={false}
         ctaLabel="View Details"
         descriptionClampClassName="line-clamp-3"

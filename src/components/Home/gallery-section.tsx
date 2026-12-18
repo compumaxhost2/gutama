@@ -77,7 +77,7 @@ export function GallerySection() {
           <Reveal>
             <div className="text-center">
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#9e1c23]">
-                Project Gallery
+                Our Recent Roofing Works
               </p>
               <h2 className="mt-3 font-serif text-3xl font-bold leading-tight text-stone-900 md:text-4xl lg:text-5xl">
                 Roofing & Exterior Projects in Essex County NJ

@@ -46,13 +46,6 @@ const ServicesMenu = memo(function ServicesMenu({
 }: ServicesMenuProps) {
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
 
-  // Reset hovered category when main menu closes
-  useEffect(() => {
-    if (!isOpen) {
-      setHoveredCategory(null);
-    }
-  }, [isOpen]);
-
   return (
     <div className="relative">
       <button
@@ -101,6 +94,36 @@ const ServicesMenu = memo(function ServicesMenu({
               const isGroupActive = group.items.some((item) => pathname === item.href);
               const isEmergency = group.category === "Emergency Repairs";
               const isHovered = hoveredCategory === group.category;
+              const isDirectLink = group.items.length === 1;
+
+              if (isDirectLink) {
+                const directService = group.items[0];
+                return (
+                  <Link
+                    key={group.category}
+                    href={directService.href}
+                    onClick={onClose}
+                    className={cn(
+                      "group/category flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-semibold transition-all duration-150",
+                      pathname === directService.href
+                        ? isEmergency
+                          ? "bg-red-500/25 text-red-200 shadow-sm"
+                          : "bg-secondary/20 text-secondary shadow-sm"
+                        : isEmergency
+                        ? "text-red-300 hover:bg-red-500/15 hover:text-red-200"
+                        : "text-stone-300 hover:bg-white/10 hover:text-white"
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "h-1.5 w-1.5 rounded-full shrink-0",
+                        isEmergency ? "bg-red-400" : pathname === directService.href ? "bg-secondary" : "bg-stone-500"
+                      )}
+                    />
+                    <span className="truncate">{directService.label}</span>
+                  </Link>
+                );
+              }
 
               return (
                 <div
@@ -152,18 +175,6 @@ const ServicesMenu = memo(function ServicesMenu({
                     onMouseEnter={() => setHoveredCategory(group.category)}
                   >
                     <div className="w-56 rounded-xl border border-white/15 bg-[#0c0c0e]/98 p-2 shadow-[0_20px_50px_rgba(0,0,0,0.95)] backdrop-blur-xl">
-                      <div className="mb-1.5 border-b border-white/10 px-2 py-1 flex items-center justify-between">
-                        <span className={cn(
-                          "text-[10px] font-bold uppercase tracking-wider",
-                          isEmergency ? "text-red-300" : "text-secondary"
-                        )}>
-                          {group.category}
-                        </span>
-                        <span className="text-[10px] font-mono text-stone-500">
-                          {group.items.length} {group.items.length === 1 ? "service" : "services"}
-                        </span>
-                      </div>
-
                       <div className="flex flex-col gap-0.5">
                         {group.items.map((service) => {
                           const isServiceActive = pathname === service.href;

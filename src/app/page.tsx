@@ -14,14 +14,14 @@ export default function HomePage() {
     <>
       <HeroSection />
       <PerksStrip />
-      <ServicesSection />
-      <AboutSection />
       <GallerySection />
+      <AboutSection />
       <WhyChooseSection />
       <BeforeAfterSection />
       <ServiceAreasSection />
       <TestimonialsSection />
       <CtaSection />
+      <ServicesSection />
     </>
   );
 }

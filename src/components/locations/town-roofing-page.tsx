@@ -322,8 +322,8 @@ export function TownRoofingPage({ data }: TownRoofingPageProps) {
       />
 
       {/* HERO SECTION */}
-      <section className="relative flex min-h-[70vh] items-end overflow-hidden bg-black text-white">
-        <div className="absolute inset-0">
+      <section className="relative flex min-h-0 items-center overflow-hidden bg-white py-8 text-stone-900 sm:min-h-[70vh] sm:items-end sm:bg-black sm:py-0 sm:text-white">
+        <div className="absolute inset-0 hidden sm:block">
           <Image
             src="/images/gutama new images/roofing.jpg"
             alt={`Roofing contractor services in ${data.townName}, NJ`}
@@ -337,10 +337,10 @@ export function TownRoofingPage({ data }: TownRoofingPageProps) {
           <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent" />
         </div>
 
-        <div className="relative z-20 mx-auto w-full max-w-7xl px-6 pt-28 pb-14">
+        <div className="relative z-20 mx-auto w-full max-w-7xl px-4 sm:px-6 sm:pt-28 sm:pb-14">
           <nav
             aria-label="Breadcrumb"
-            className="mb-8 flex flex-wrap items-center gap-2"
+            className="mb-5 hidden flex-wrap items-center gap-2 sm:flex sm:mb-8"
           >
             <Link
               href="/"
@@ -361,24 +361,24 @@ export function TownRoofingPage({ data }: TownRoofingPageProps) {
             </span>
           </nav>
 
-          <div className="mb-6 inline-flex items-center gap-2 border border-secondary/40 bg-background/40 px-4 py-1.5">
+          <div className="mb-6 hidden items-center gap-2 border border-secondary/40 bg-background/40 px-4 py-1.5 sm:inline-flex">
             <MapPin className="h-3.5 w-3.5 text-secondary" />
             <span className="text-[11px] font-medium tracking-[0.2em] uppercase text-secondary">
               Serving {data.townName}, {data.state} • {siteConfig.business.regionLabel}
             </span>
           </div>
 
-          <h1 className="mb-4 max-w-4xl font-serif text-[clamp(30px,4.6vw,58px)] leading-[1.08] tracking-[-0.01em] text-white">
+          <h1 className="mb-0 max-w-4xl text-[24px] font-serif leading-[1.12] tracking-[-0.01em] text-stone-900 sm:mb-4 sm:text-[clamp(30px,4.6vw,58px)] sm:text-white">
             {data.h1}
           </h1>
 
-          <div className="mb-6 h-px w-44 bg-linear-to-r from-secondary to-secondary/20" />
+          <div className="mb-6 hidden h-px w-44 bg-linear-to-r from-secondary to-secondary/20 sm:block" />
 
-          <p className="mb-10 max-w-2xl text-[clamp(15px,1.7vw,18px)] leading-relaxed text-stone-200">
+          <p className="hidden max-w-2xl text-sm leading-relaxed text-stone-200 sm:block sm:mb-10 sm:text-[clamp(15px,1.7vw,18px)]">
             {data.heroDescription}
           </p>
 
-          <div className="flex flex-wrap gap-3.5">
+          <div className="hidden flex-wrap gap-3.5 sm:flex">
             <Button
               asChild
               className="h-12 px-7 text-sm uppercase tracking-[0.14em] text-white font-semibold"
@@ -409,7 +409,7 @@ export function TownRoofingPage({ data }: TownRoofingPageProps) {
             </Button>
           </div>
 
-          <div className="mt-14 flex flex-wrap gap-x-12 gap-y-6 border-t border-secondary/25 pt-8">
+          <div className="mt-14 hidden flex-wrap gap-x-12 gap-y-6 border-t border-secondary/25 pt-8 sm:flex">
             <div>
               <p className="mb-1 font-serif text-3xl leading-none text-secondary">Free</p>
               <p className="text-[11px] tracking-[0.14em] uppercase text-stone-300">

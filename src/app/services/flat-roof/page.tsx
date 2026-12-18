@@ -4,6 +4,7 @@ import { FlatRoofHeroSection } from "@/components/services/flat-roof/hero-sectio
 import { FlatRoofOverviewSection } from "@/components/services/flat-roof/overview-section";
 import { FlatRoofProcessSection } from "@/components/services/flat-roof/process-section";
 import { RelatedServicesSection } from "@/components/services/related-services-section";
+import { ServiceGallerySection } from "@/components/services/service-gallery-section";
 import { TownServiceAreasSection } from "@/components/services/town-service-areas-section";
 import { FlatRoofTypesSection } from "@/components/services/flat-roof/flatroof-types-section";
 import { FlatRoofResidentialCommercialSection } from "@/components/services/flat-roof/residential-commercial-section";
@@ -18,6 +19,7 @@ export default function Page() {
       <FlatRoofTypesSection />
       <FlatRoofProcessSection />
       <FlatRoofResidentialCommercialSection />
+      <ServiceGallerySection service="flat-roof" />
       <FlatRoofFaqSection />
       <RelatedServicesSection currentServiceSlug="flat-roof" />
       <TownServiceAreasSection serviceName="Flat Roofing" variant="sand" />

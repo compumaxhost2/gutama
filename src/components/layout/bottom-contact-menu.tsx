@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Mail, MapPin, Phone, Briefcase, X, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -35,7 +36,7 @@ const [openCategory, setOpenCategory] = useState<string | null>(null);
 return (
   <>
     {/* Bottom Contact Menu */}{" "}
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border/60 bg-card/95 backdrop-blur-xl lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-blue-800 bg-blue-700 text-white backdrop-blur-xl lg:hidden">
       {" "}
       <div className="paper-grain pointer-events-none absolute inset-0 opacity-40" />
       <div className="relative mx-auto grid max-w-3xl grid-cols-4">
@@ -48,13 +49,13 @@ return (
             <a
               key={item.label}
               href={item.href}
-              className="group flex min-h-16 flex-col items-center justify-center gap-1 border-r border-border/45 px-2 text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
+              className="group flex min-h-16 flex-col items-center justify-center gap-1 border-r border-white/25 px-2 py-0 text-white transition-colors hover:bg-blue-800"
               aria-label={item.label}
               title={item.label}
             >
-              <Icon className="h-5 w-5 text-secondary transition-transform duration-200 group-hover:-translate-y-0.5" />
+              <Icon className="h-5 w-5 text-white transition-transform duration-200 group-hover:-translate-y-0.5" />
 
-              <span className="text-[10px] font-semibold tracking-[0.08em] uppercase">
+              <span className="whitespace-nowrap font-sans text-[12px] font-normal leading-none tracking-normal">
                 {item.label}
               </span>
             </a>
@@ -65,13 +66,13 @@ return (
         <button
           type="button"
           onClick={() => setIsServicesOpen(true)}
-          className="group flex min-h-16 flex-col items-center justify-center gap-1 border-r border-border/45 px-2 py-2 text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
+          className="group flex min-h-16 flex-col items-center justify-center gap-1 border-r border-white/25 px-2 py-0 text-white transition-colors hover:bg-blue-800"
           aria-label="View our services"
           title="Services"
         >
-          <Briefcase className="h-5 w-5 text-secondary transition-transform duration-200 group-hover:-translate-y-0.5" />
+          <Briefcase className="h-5 w-5 text-white transition-transform duration-200 group-hover:-translate-y-0.5" />
 
-          <span className="text-[10px] font-semibold tracking-[0.08em] uppercase">
+          <span className="whitespace-nowrap font-sans text-[11px] font-normal leading-none tracking-normal">
             Services
           </span>
         </button>
@@ -85,13 +86,13 @@ return (
             <a
               key={item.label}
               href={item.href}
-              className="group flex min-h-16 flex-col items-center justify-center gap-1 border-r border-border/45 px-2 text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
+              className="group flex min-h-16 flex-col items-center justify-center gap-1 border-r border-white/25 px-2 py-0 text-white transition-colors hover:bg-blue-800"
               aria-label={item.label}
               title={item.label}
             >
-              <Icon className="h-5 w-5 text-secondary transition-transform duration-200 group-hover:-translate-y-0.5" />
+              <Icon className="h-5 w-5 text-white transition-transform duration-200 group-hover:-translate-y-0.5" />
 
-              <span className="text-[10px] font-semibold tracking-[0.08em] uppercase">
+              <span className="whitespace-nowrap font-sans text-[12px] font-normal leading-none tracking-normal">
                 {item.label}
               </span>
             </a>
@@ -109,13 +110,13 @@ return (
               href={item.href}
               target="_blank"
               rel="noreferrer"
-              className="group flex min-h-16 flex-col items-center justify-center gap-1 px-2 text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
+              className="group flex min-h-16 flex-col items-center justify-center gap-1 px-2 py-0 text-white transition-colors hover:bg-blue-800"
               aria-label={`Open ${addressLabel} in maps`}
               title={item.label}
             >
-              <Icon className="h-5 w-5 text-secondary transition-transform duration-200 group-hover:-translate-y-0.5" />
+              <Icon className="h-5 w-5 text-white transition-transform duration-200 group-hover:-translate-y-0.5" />
 
-              <span className="text-[10px] font-semibold tracking-[0.08em] uppercase">
+              <span className="whitespace-nowrap font-sans text-[12px] font-normal leading-none tracking-normal">
                 {item.label}
               </span>
             </a>
@@ -166,6 +167,22 @@ return (
               <div className="flex max-h-[70vh] flex-col gap-2 overflow-y-auto pr-1">
                 {SERVICE_CATEGORIES.map((category) => {
                   const isCatOpen = openCategory === category.category;
+                  const isDirectLink = category.items.length === 1;
+
+                  if (isDirectLink) {
+                    const directService = category.items[0];
+                    return (
+                      <Link
+                        key={category.category}
+                        href={directService.href}
+                        onClick={() => setIsServicesOpen(false)}
+                        className="flex items-center justify-between rounded-lg bg-muted/40 px-2.5 py-2.5 text-xs font-bold text-secondary transition-colors hover:bg-muted"
+                      >
+                        <span>{directService.label}</span>
+                        <span className="text-[10px] text-muted-foreground">→</span>
+                      </Link>
+                    );
+                  }
 
                   return (
                     <div

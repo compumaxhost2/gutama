@@ -128,6 +128,33 @@ export function MobileNavMenu({
                           {SERVICE_CATEGORIES.map((group) => {
                             const isEmergency = group.category === "Emergency Repairs";
                             const isCatOpen = openCategory === group.category;
+                            const isDirectLink = group.items.length === 1;
+
+                            if (isDirectLink) {
+                              const directService = group.items[0];
+                              return (
+                                <Link
+                                  key={group.category}
+                                  href={directService.href}
+                                  onClick={close}
+                                  className={cn(
+                                    "flex items-center gap-2 rounded-lg border px-2 py-2.5 text-xs font-bold transition-colors",
+                                    isEmergency
+                                      ? "border-red-500/30 bg-red-500/10 text-red-300 hover:bg-red-500/20 hover:text-white"
+                                      : "border-white/5 bg-black/30 text-stone-200 hover:bg-secondary/15 hover:text-white"
+                                  )}
+                                >
+                                  <span
+                                    className={cn(
+                                      "h-1.5 w-1.5 rounded-full shrink-0",
+                                      isEmergency ? "bg-red-400" : "bg-primary"
+                                    )}
+                                  />
+                                  <span>{directService.label}</span>
+                                  <span className="ml-auto text-[10px] text-stone-500">→</span>
+                                </Link>
+                              );
+                            }
 
                             return (
                               <div

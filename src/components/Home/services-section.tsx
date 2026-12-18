@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -18,7 +21,7 @@ import {
 
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
 
 type ServiceCardItem = {
   title: string;
@@ -236,10 +239,34 @@ export function ServicesSection({
   cardClassName = "",
 }: ServicesSectionProps = {}) {
   const items = variant === "all" ? ALL_SERVICES : FEATURED_SERVICES;
+  const [visible, setVisible] = useState(1);
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const updateVisible = () => {
+      const width = window.innerWidth;
+      if (variant === "all") {
+        setVisible(width < 640 ? 1 : width < 1024 ? 2 : width < 1280 ? 3 : 4);
+      } else {
+        setVisible(width < 640 ? 1 : width < 1024 ? 2 : 3);
+      }
+    };
+
+    updateVisible();
+    window.addEventListener("resize", updateVisible);
+    return () => window.removeEventListener("resize", updateVisible);
+  }, [variant]);
+
+  const maxIndex = Math.max(0, items.length - visible);
+  const currentIndex = Math.min(index, maxIndex);
+  const pages = Array.from(
+    { length: maxIndex + 1 },
+    (_, pageIndex) => items.slice(pageIndex, pageIndex + visible),
+  );
   const gridCols =
     variant === "all"
-      ? "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-      : "sm:grid-cols-2 lg:grid-cols-3";
+      ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
   const imageSizes =
     variant === "all"
       ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
@@ -257,7 +284,7 @@ export function ServicesSection({
                 </p>
               ) : null}
               <h2 className="mt-3 font-serif text-3xl font-bold leading-tight text-stone-900 md:text-4xl lg:text-5xl">
-                Roofing &amp; Exterior Services in Essex County, NJ
+                Our Roofing Services
               </h2>
               <div className="gold-divider mt-5 mx-auto" />
               <p className="mt-4 max-w-2xl text-stone-600 md:text-lg mx-auto">
@@ -267,58 +294,100 @@ export function ServicesSection({
           </Reveal>
         ) : null}
 
-        <StaggerGroup
-          className={`${showHeading ? "mt-12" : ""} grid grid-cols-1 gap-6 ${gridCols}`.trim()}
-          delay={0.08}
-        >
-          {items.map((service) => {
-            const Icon = service.icon;
-            return (
-              <StaggerItem key={service.href}>
-                <Link
-                  href={service.href}
-                  className={`group block ${cardClassName ? "h-full" : ""}`.trim()}
-                  aria-label={service.ariaLabel}
+        <div className={`${showHeading ? "mt-12" : ""} relative`}>
+          <button
+            type="button"
+            onClick={() => setIndex((current) => Math.max(0, current - 1))}
+            disabled={currentIndex === 0}
+            aria-label="Previous services"
+            className="absolute -left-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-xl text-stone-900 shadow-lg transition hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:-left-5"
+          >
+            &#10094;
+          </button>
+
+          <div className="overflow-hidden">
+            <div
+              className="flex transition-transform duration-500 ease-in-out"
+              style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+            >
+              {pages.map((page, pageIndex) => (
+                <div
+                  key={pageIndex}
+                  className={`grid w-full shrink-0 gap-6 ${gridCols}`}
                 >
-                  <article
-                    className={`h-full overflow-hidden rounded-xl border border-stone-200/90 bg-white shadow-md transition-all duration-500 hover:-translate-y-2 hover:border-secondary/60 hover:shadow-xl ${cardClassName}`.trim()}
-                  >
-                    <div className="relative h-44 overflow-hidden">
-                      <Image
-                        src={service.image}
-                        alt={service.alt}
-                        fill
-                        quality={75}
-                        sizes={imageSizes}
-                        className="object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
-                      <div className="absolute bottom-3 left-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/90">
-                        <Icon className="h-5 w-5 text-amber" />
-                      </div>
-                    </div>
-
-                    <div className="p-5">
-                      <h3 className="font-serif text-lg font-semibold text-stone-900">
-                        {service.title}
-                      </h3>
-
-                      <p
-                        className={`mt-2 text-sm leading-relaxed text-stone-600 ${descriptionClampClassName}`.trim()}
+                  {page.map((service) => {
+                    const Icon = service.icon;
+                    return (
+                      <Link
+                        key={service.href}
+                        href={service.href}
+                        className={`group block ${cardClassName ? "h-full" : ""}`.trim()}
+                        aria-label={service.ariaLabel}
                       >
-                        {service.description}
-                      </p>
+                        <article
+                          className={`h-full overflow-hidden rounded-xl border border-stone-200/90 bg-white shadow-md transition-all duration-500 hover:-translate-y-2 hover:border-secondary/60 hover:shadow-xl ${cardClassName}`.trim()}
+                        >
+                          <div className="relative h-44 overflow-hidden">
+                            <Image
+                              src={service.image}
+                              alt={service.alt}
+                              fill
+                              quality={75}
+                              sizes={imageSizes}
+                              className="object-cover transition-transform duration-700 group-hover:scale-110"
+                            />
+                            <div className="absolute bottom-3 left-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/90">
+                              <Icon className="h-5 w-5 text-amber" />
+                            </div>
+                          </div>
 
-                      <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary transition-all group-hover:gap-2">
-                        {ctaLabel}
-                        <ArrowRight className="h-4 w-4" />
-                      </span>
-                    </div>
-                  </article>
-                </Link>
-              </StaggerItem>
-            );
-          })}
-        </StaggerGroup>
+                          <div className="p-5">
+                            <h3 className="font-serif text-lg font-semibold text-stone-900">
+                              {service.title}
+                            </h3>
+                            <p
+                              className={`mt-2 text-sm leading-relaxed text-stone-600 ${descriptionClampClassName}`.trim()}
+                            >
+                              {service.description}
+                            </p>
+                            <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary transition-all group-hover:gap-2">
+                              {ctaLabel}
+                              <ArrowRight className="h-4 w-4" />
+                            </span>
+                          </div>
+                        </article>
+                      </Link>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIndex((current) => Math.min(maxIndex, current + 1))}
+            disabled={currentIndex >= maxIndex}
+            aria-label="Next services"
+            className="absolute -right-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-xl text-stone-900 shadow-lg transition hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:-right-5"
+          >
+            &#10095;
+          </button>
+        </div>
+
+        <div className="mt-8 flex justify-center gap-2">
+          {pages.map((_, pageIndex) => (
+            <button
+              key={pageIndex}
+              type="button"
+              onClick={() => setIndex(pageIndex)}
+              aria-label={`Go to service slide ${pageIndex + 1}`}
+              className={`h-2.5 rounded-full transition-all ${
+                currentIndex === pageIndex ? "w-7 bg-primary" : "w-2.5 bg-stone-300"
+              }`}
+            />
+          ))}
+        </div>
 
         {variant === "featured" ? (
           <div className="mt-10 text-center">

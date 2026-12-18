@@ -6,6 +6,7 @@ import { ReRoofingProcessSection } from "@/components/services/re-roofing/proces
 import { ReRoofingMaterialsSection } from "@/components/services/re-roofing/materials-section";
 import { ReRoofingSignsSection } from "@/components/services/re-roofing/reroofing-signs";
 import { RelatedServicesSection } from "@/components/services/related-services-section";
+import { ServiceGallerySection } from "@/components/services/service-gallery-section";
 import { TownServiceAreasSection } from "@/components/services/town-service-areas-section";
 import { ReRoofingAdvantagesSection } from "@/components/services/re-roofing/advantages-section";
 import { ResidentialReRoofingSection } from "@/components/services/re-roofing/residential-reroofing";
@@ -15,6 +16,7 @@ export default function Page() {
   return (
     <div className="bg-stone-100 text-stone-900 selection:bg-secondary/30">
       <ReRoofingHeroSection />
+      <ServiceGallerySection service="re-roofing" />
       <LocationNavigationSection />
       <ReRoofingOverviewSection />
       <ReRoofingSignsSection />

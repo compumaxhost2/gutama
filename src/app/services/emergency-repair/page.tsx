@@ -4,6 +4,7 @@ import { EmergencyRepairHeroSection } from "@/components/services/emergency-repa
 import { EmergencyRepairOverviewSection } from "@/components/services/emergency-repair/overview-section";
 import { EmergencyRepairProcessSection } from "@/components/services/emergency-repair/process-section";
 import { RelatedServicesSection } from "@/components/services/related-services-section";
+import { ServiceGallerySection } from "@/components/services/service-gallery-section";
 import { TownServiceAreasSection } from "@/components/services/town-service-areas-section";
 import { EmergencyRepairSignsSection } from "@/components/services/emergency-repair/signs-section";
 import { EmergencyRepairTypesSection } from "@/components/services/emergency-repair/services-section";
@@ -14,6 +15,7 @@ export default function Page() {
   return (
     <div className="bg-stone-100 text-stone-900 selection:bg-secondary/30">
       <EmergencyRepairHeroSection />
+      <ServiceGallerySection service="emergency-repair" />
       <LocationNavigationSection />
       <EmergencyRepairOverviewSection />
       <EmergencyRepairSignsSection />

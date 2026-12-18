@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Oswald, Playfair_Display } from "next/font/google";
 import Script from "next/script";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { siteConfig, siteUrl } from "@/config/site";
 import { SiteShell } from "@/components/layout/site-shell";
@@ -451,6 +452,7 @@ export default function RootLayout({
         className={`${bodyFont.variable} ${headingFont.variable} ${displayFont.variable} antialiased`}
       >
         <SiteShell>{children}</SiteShell>
+        <SpeedInsights />
 
         {/* Google Analytics */}
         <Script

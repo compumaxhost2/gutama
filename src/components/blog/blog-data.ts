@@ -41,7 +41,7 @@ export const BLOG_PROJECTS: BlogProject[] = [
     shortDesc:
       "Learn the 15 warning signs that indicate your roof needs professional repair. Discover when to repair or replace your roof and how early action can prevent expensive damage.",
 
-    image: "/blog/roof-repair-warning-signs.webp",
+    image: "/blog/signs-you-need-roof-repair-or-replacement-newark-nj.webp",
 
     href:
       "/blog/roofing-contractor-essex-county-nj-roof-repair-warning-signs",
@@ -120,5 +120,13 @@ export const BLOG_PROJECTS: BlogProject[] = [
     image: "/blog/roof-repair-vs-roof-replacement-nj.webp",
     href: "/blog/roof-repair-vs-roof-replacement-nj",
     date: "10th December 2026",
+  },
+  {
+    title: "Top 7 Signs You Need Roof Repair or Replacement in Newark, NJ",
+    shortDesc:
+      "Discover 7 warning signs you need roof repair or replacement in Newark, NJ, including leaks, missing shingles, sagging areas, granule loss, storm damage, and aging materials.",
+    image: "/blog/signs-you-need-roof-repair-or-replacement-newark-nj.webp",
+    href: "/blog/signs-you-need-roof-repair-or-replacement-newark-nj",
+    date: "18th December 2026",
   },
 ];

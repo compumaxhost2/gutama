@@ -87,18 +87,6 @@ export const signsYouNeedRoofRepairOrReplacementNewarkNj = {
                         Leaks may originate from damaged shingles, deteriorated flashing,
                         roof valleys, skylights, or other roof penetrations.
                     </p>
-                    <p>
-                        The{" "}
-                        <a
-                            href="https://www.energy.gov/energysaver/durable-rooms-and-ventilation"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            U.S. Department of Energy&apos;s Guide to Durable Attics
-                        </a>{" "}
-                        explains important considerations involving attic moisture,
-                        insulation, and ventilation.
-                    </p>
                 </>
             ),
         },
@@ -190,11 +178,6 @@ export const signsYouNeedRoofRepairOrReplacementNewarkNj = {
                         ventilation issues may contribute to moisture buildup.
                     </p>
                     <p>
-                        The U.S. Department of Energy&apos;s attic guidance explains how
-                        uncontrolled moisture can affect building materials and insulation
-                        performance.
-                    </p>
-                    <p>
                         For Newark property owners, addressing moisture problems before winter
                         conditions arrive is particularly important.
                     </p>
@@ -236,18 +219,6 @@ export const signsYouNeedRoofRepairOrReplacementNewarkNj = {
                         After severe weather, inspect your roof from the ground rather than
                         climbing onto it. Professional roofing contractors can evaluate damage
                         that requires closer examination.
-                    </p>
-                    <p>
-                        The{" "}
-                        <a
-                            href="https://www.nrca.net/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            National Roofing Contractors Association
-                        </a>{" "}
-                        provides additional information about roof repairs following storm
-                        damage.
                     </p>
                     <p>
                         If you suspect storm damage, arranging an{" "}
@@ -402,29 +373,9 @@ export const signsYouNeedRoofRepairOrReplacementNewarkNj = {
                         and the proposed scope of work.
                     </p>
                     <p>
-                        The{" "}
-                        <a
-                            href="https://consumer.ftc.gov/articles/home-improvement"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Federal Trade Commission&apos;s home improvement guidance
-                        </a>{" "}
-                        also provides useful advice for choosing contractors and avoiding
-                        home improvement scams.
-                    </p>
-                    <p>
                         Newark&apos;s Building Division administers construction permits and
                         inspections under the city&apos;s Uniform Construction Code. Check
-                        applicable requirements before starting roofing work through the{" "}
-                        <a
-                            href="https://www.newarknj.gov/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            official City of Newark Building Division
-                        </a>
-                        .
+                        applicable requirements before starting roofing work.
                     </p>
                 </>
             ),
